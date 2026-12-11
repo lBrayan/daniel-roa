@@ -1,10 +1,12 @@
 import { SERVICES, type Faq } from "@/data/marketing";
 import { BRAND, PROJECTS, SITE, SITE_URL, TEAM, type Locale, type Project, type Member } from "@/lib/site";
 
-const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg`;
+// Constante local: SITE_URL puede llegar undefined al iniciar el módulo por importaciones circulares.
+const BASE_URL = "https://brayanroa.com";
+const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image.jpg`;
 const OG_LOCALE: Record<Locale, string> = { es: "es_CO", en: "en_US" };
 
-const abs = (src: string) => (src.startsWith("http") ? src : `${SITE_URL}${src}`);
+const abs = (src: string) => (src.startsWith("http") ? src : `${BASE_URL}${src}`);
 
 /**
  * Arma el `head` de una página: título, descripción, canonical, hreflang
@@ -73,7 +75,7 @@ export function pageHead({
 
 // ---------- Datos estructurados (schema.org) ----------
 
-const ORG_ID = `${SITE_URL}/#organization`;
+const ORG_ID = `${BASE_URL}/#organization`;
 
 export function personSchema(m: Member, locale: Locale) {
     return {

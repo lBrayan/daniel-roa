@@ -26,6 +26,7 @@ const COPY = {
             kicker: "02 · Tecnología",
             title: "Que tu negocio funcione solo",
             items: [
+                { label: "Desarrollo web en Bogotá", href: "/desarrollo-web-bogota" },
                 { label: "Páginas web y landing pages", href: "/crear-pagina-web" },
                 { label: "Tiendas online (Shopify, WooCommerce o a la medida)", href: "/servicios" },
                 { label: "Aplicaciones web y móviles a la medida", href: "/desarrollo-de-aplicaciones" },

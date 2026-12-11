@@ -98,7 +98,7 @@ export function SiteLayout({
             <AssistantWidget locale={locale} />
 
             <footer className="border-t border-line">
-                <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 text-sm text-dim sm:grid-cols-3 sm:px-8">
+                <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 text-sm text-dim sm:grid-cols-2 lg:grid-cols-4 sm:px-8">
                     <div>
                         <BrandMark className="text-paper" />
                         <p className="mt-4 max-w-xs leading-relaxed">{t.footerAbout}</p>
@@ -111,6 +111,15 @@ export function SiteLayout({
                             <li><a href={`${PATHS.work[locale]}?d=development`} className="hover:text-paper">{t.disciplines.development}</a></li>
                             <li><Link to={PATHS.team[locale] as never} className="hover:text-paper">{t.nav.team}</Link></li>
                             <li><Link to={PATHS.services[locale] as never} className="hover:text-paper">{t.nav.services}</Link></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p className="font-semibold text-paper">{locale === "es" ? "Servicios en Bogotá" : "Services in Colombia"}</p>
+                        <ul className="mt-3 space-y-2">
+                            <li><a href="/desarrollo-web-bogota" className="hover:text-paper">{locale === "es" ? "Desarrollo web en Bogotá" : "Web development in Bogotá"}</a></li>
+                            <li><a href="/crear-pagina-web" className="hover:text-paper">{locale === "es" ? "Crear página web" : "Business websites"}</a></li>
+                            <li><a href="/desarrollo-de-aplicaciones" className="hover:text-paper">{locale === "es" ? "Desarrollo de aplicaciones" : "App development"}</a></li>
+                            <li><a href="/chatbot-whatsapp-ia" className="hover:text-paper">{locale === "es" ? "Chatbot de WhatsApp con IA" : "WhatsApp AI chatbots"}</a></li>
                         </ul>
                     </div>
                     <div>

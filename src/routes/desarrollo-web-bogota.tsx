@@ -18,10 +18,18 @@ const PATH = "/desarrollo-web-bogota";
 const CRUMBS = [
     { name: "Inicio", path: "/" },
     { name: "Servicios", path: "/servicios" },
-    { name: "Desarrollador web en Bogotá", path: PATH },
+    { name: "Desarrollo web en Bogotá", path: PATH },
 ];
 
 const FAQ_BOGOTA: Faq[] = [
+    {
+        q: "¿Qué incluye el servicio de desarrollo web en Bogotá?",
+        a: "Diseño a la medida, programación, versión para celular, SEO local, conexión con WhatsApp y Google Maps, hosting con HTTPS y capacitación para que puedas actualizar tu sitio. Si necesitas algo más avanzado, también desarrollamos aplicaciones web, sistemas internos e integraciones.",
+    },
+    {
+        q: "¿Cuánto se demora el desarrollo de una página web?",
+        a: "Una landing page queda lista entre 5 y 7 días hábiles; una página corporativa, entre 2 y 3 semanas; una tienda online o una aplicación a la medida depende del alcance y te damos la fecha exacta en la propuesta.",
+    },
     {
         q: "¿Por qué contratar un desarrollador web independiente en Bogotá y no una agencia?",
         a: "Hablas directamente con quienes diseñan y programan tu sitio, sin intermediarios. Eso se traduce en respuestas más rápidas, precios más bajos que los de una agencia grande y la misma calidad técnica.",
@@ -44,14 +52,40 @@ const FAQ_BOGOTA: Faq[] = [
     },
 ];
 
+const LOCALIDADES = [
+    "Chapinero", "Usaquén", "Suba", "Engativá", "Kennedy", "Teusaquillo", "Fontibón",
+    "Barrios Unidos", "Puente Aranda", "Bosa", "Ciudad Bolívar", "La Candelaria",
+];
+
+const SERVICE_SCHEMA = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Desarrollo web en Bogotá",
+    serviceType: "Desarrollo web",
+    url: `https://brayanroa.com${PATH}`,
+    provider: { "@id": "https://brayanroa.com/#organization" },
+    areaServed: [
+        { "@type": "City", name: "Bogotá" },
+        { "@type": "City", name: "Soacha" },
+        ...LOCALIDADES.map((l) => ({ "@type": "Place", name: `${l}, Bogotá` })),
+    ],
+    description:
+        "Diseño y desarrollo de páginas web, landing pages, tiendas online y aplicaciones web a la medida para negocios y empresas en Bogotá.",
+    offers: [
+        { "@type": "Offer", name: "Landing page", price: "350000", priceCurrency: "COP" },
+        { "@type": "Offer", name: "Página web corporativa", price: "900000", priceCurrency: "COP" },
+        { "@type": "Offer", name: "Tienda online", price: "1800000", priceCurrency: "COP" },
+    ],
+};
+
 export const Route = createFileRoute("/desarrollo-web-bogota")({
     head: () =>
         pageHead({
-            title: `Desarrollador web en Bogotá | Páginas web profesionales | ${BRAND}`,
+            title: `Desarrollo web en Bogotá | Páginas web, tiendas y apps | ${BRAND}`,
             description:
-                "Desarrollador web freelance en Bogotá. Diseño de páginas web, landing pages y tiendas online para negocios y empresas, con SEO local y Google Maps. Cotiza por WhatsApp.",
+                "Desarrollo web en Bogotá: diseño de páginas web, landing pages, tiendas online y aplicaciones a la medida para negocios y empresas. SEO local, Google Maps y WhatsApp. Cotiza hoy.",
             path: PATH,
-            schemas: [organizationSchema("es"), faqSchema(FAQ_BOGOTA), breadcrumbSchema(CRUMBS)],
+            schemas: [organizationSchema("es"), SERVICE_SCHEMA, faqSchema(FAQ_BOGOTA), breadcrumbSchema(CRUMBS)],
         }),
     component: BogotaPage,
 });
@@ -61,9 +95,9 @@ function BogotaPage() {
         <MarketingLayout>
             <PageHero
                 breadcrumbs={CRUMBS}
-                eyebrow="Desarrollo web en Bogotá"
-                title="Desarrollador web en Bogotá para negocios que quieren vender más"
-                lead="Diseño y desarrollo páginas web, landing pages y tiendas online para negocios de Bogotá. Sitios rápidos, que se ven bien en el celular, aparecen en Google y llevan a tus clientes directo a WhatsApp."
+                eyebrow="Desarrollador web en Bogotá"
+                title="Desarrollo web en Bogotá para negocios que quieren vender más"
+                lead="Hacemos desarrollo web en Bogotá: páginas web, landing pages, tiendas online y aplicaciones a la medida para negocios y empresas. Sitios rápidos, que se ven bien en el celular, aparecen en Google y llevan a tus clientes directo a WhatsApp."
                 waMessage="Hola, tengo un negocio en Bogotá y quiero una página web."
                 bullets={[
                     "Reunión presencial en Bogotá si la necesitas",
@@ -103,6 +137,57 @@ function BogotaPage() {
                         gimnasios, salones de belleza, talleres, colegios y academias, constructoras y tiendas de barrio
                         que quieren vender en línea.
                     </p>
+                </Prose>
+            </Section>
+
+            <Section
+                eyebrow="Más que páginas"
+                title="Desarrollo web a la medida en Bogotá"
+                className="border-t border-white/10"
+            >
+                <Prose>
+                    <p>
+                        No todo negocio necesita solo una página informativa. También hacemos desarrollo web a la medida
+                        para empresas de Bogotá: sistemas de pedidos, portales de clientes, agendamiento de citas, paneles
+                        administrativos, integraciones con pasarelas de pago y con WhatsApp, y aplicaciones web que se usan
+                        desde el celular.
+                    </p>
+                    <p>
+                        Detrás de cada proyecto hay más de 10 años construyendo software para empresas grandes. Esa misma
+                        experiencia la usamos en proyectos de cualquier tamaño, con un precio claro desde el inicio.
+                    </p>
+                    <h3>Algunos proyectos</h3>
+                    <ul>
+                        <li>
+                            <a href="/proyectos/iqoop"><strong>iQoop</strong></a>: marketplace con tienda en línea y caja
+                            (POS) para negocios de barrio, con pedidos por WhatsApp.
+                        </li>
+                        <li>
+                            <a href="/proyectos/colo-coffee"><strong>Colo Coffee</strong></a>: diseño UX/UI y tienda en
+                            Shopify para una marca de café colombiano.
+                        </li>
+                        <li>
+                            <a href="/proyectos/cerveza-germania"><strong>Cerveza Germania</strong></a>: sitio web en
+                            WordPress para una marca de cerveza.
+                        </li>
+                    </ul>
+                    <p>
+                        <a href="/proyectos">Ver todos los proyectos</a>
+                    </p>
+                </Prose>
+            </Section>
+
+            <Section
+                eyebrow="Cobertura"
+                title="Desarrollo web en todas las localidades de Bogotá"
+                className="border-t border-white/10"
+            >
+                <Prose>
+                    <p>
+                        Trabajamos con negocios de toda la ciudad y de Soacha. Las reuniones pueden ser presenciales o por
+                        videollamada, como te quede mejor.
+                    </p>
+                    <p>{LOCALIDADES.join(" · ")} · Soacha</p>
                 </Prose>
             </Section>
 
