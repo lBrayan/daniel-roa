@@ -34,6 +34,8 @@ const PAGES = [
   { es: "/desarrollo-de-aplicaciones", priority: "0.8" },
   { es: "/diseno-de-logo-y-branding", priority: "0.8" },
   { es: "/tienda-virtual", priority: "0.8" },
+  { es: "/diseno-de-empaques", priority: "0.7" },
+  { es: "/pagina-web-para-restaurantes", priority: "0.7" },
   ...projects.map((p) => ({ es: `/proyectos/${p.slug}`, en: `/en/work/${p.slug}`, priority: "0.7" })),
   ...team.map((m) => ({ es: `/equipo/${m.slug}`, en: `/en/team/${m.slug}`, priority: "0.6" })),
 ];

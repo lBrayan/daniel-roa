@@ -27,6 +27,10 @@ const FAQ_BOGOTA: Faq[] = [
         a: "Diseño a la medida, programación, versión para celular, SEO local, conexión con WhatsApp y Google Maps, hosting con HTTPS y capacitación para que puedas actualizar tu sitio. Si necesitas algo más avanzado, también desarrollamos aplicaciones web, sistemas internos e integraciones.",
     },
     {
+        q: "¿Qué diferencia hay entre diseño web y desarrollo web?",
+        a: "El diseño web es cómo se ve y se usa tu página: estructura, colores, textos e imágenes. El desarrollo web es la programación que la hace funcionar: formularios, pagos, integraciones y velocidad. Nosotros hacemos las dos cosas, así que no tienes que coordinar un diseñador y un programador por separado.",
+    },
+    {
         q: "¿Cuánto se demora el desarrollo de una página web?",
         a: "Una landing page queda lista entre 5 y 7 días hábiles; una página corporativa, entre 2 y 3 semanas; una tienda online o una aplicación a la medida depende del alcance y te damos la fecha exacta en la propuesta.",
     },
@@ -60,8 +64,8 @@ const LOCALIDADES = [
 const SERVICE_SCHEMA = {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "Desarrollo web en Bogotá",
-    serviceType: "Desarrollo web",
+    name: "Diseño web y desarrollo web en Bogotá",
+    serviceType: "Diseño y desarrollo web",
     url: `https://brayanroa.com${PATH}`,
     provider: { "@id": "https://brayanroa.com/#organization" },
     areaServed: [
@@ -81,9 +85,9 @@ const SERVICE_SCHEMA = {
 export const Route = createFileRoute("/desarrollo-web-bogota")({
     head: () =>
         pageHead({
-            title: `Desarrollo web en Bogotá | Páginas web, tiendas y apps | ${BRAND}`,
+            title: `Diseño web y desarrollo web en Bogotá | Páginas web, tiendas y apps | ${BRAND}`,
             description:
-                "Desarrollo web en Bogotá: diseño de páginas web, landing pages, tiendas online y aplicaciones a la medida para negocios y empresas. SEO local, Google Maps y WhatsApp. Cotiza hoy.",
+                "Diseño web y desarrollo web en Bogotá: diseño de páginas web, landing pages, tiendas online y aplicaciones a la medida para negocios y empresas. SEO local, Google Maps y WhatsApp. Cotiza hoy.",
             path: PATH,
             schemas: [organizationSchema("es"), SERVICE_SCHEMA, faqSchema(FAQ_BOGOTA), breadcrumbSchema(CRUMBS)],
         }),
@@ -96,8 +100,8 @@ function BogotaPage() {
             <PageHero
                 breadcrumbs={CRUMBS}
                 eyebrow="Desarrollador web en Bogotá"
-                title="Desarrollo web en Bogotá para negocios que quieren vender más"
-                lead="Hacemos desarrollo web en Bogotá: páginas web, landing pages, tiendas online y aplicaciones a la medida para negocios y empresas. Sitios rápidos, que se ven bien en el celular, aparecen en Google y llevan a tus clientes directo a WhatsApp."
+                title="Diseño web y desarrollo web en Bogotá para negocios que quieren vender más"
+                lead="Hacemos diseño web y desarrollo web en Bogotá: páginas web, landing pages, tiendas online y aplicaciones a la medida para negocios y empresas. Sitios rápidos, que se ven bien en el celular, aparecen en Google y llevan a tus clientes directo a WhatsApp."
                 waMessage="Hola, tengo un negocio en Bogotá y quiero una página web."
                 bullets={[
                     "Reunión presencial en Bogotá si la necesitas",

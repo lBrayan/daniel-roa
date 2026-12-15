@@ -100,7 +100,7 @@ function BrandingPage() {
                         <li><strong>Diseño de logo</strong> con sus versiones para cada uso.</li>
                         <li><strong>Paleta de colores y tipografías</strong>.</li>
                         <li><strong>Manual de marca</strong> para que todo lo que publiques sea consistente.</li>
-                        <li><strong>Empaques, etiquetas y material POP</strong>.</li>
+                        <li><strong><a href="/diseno-de-empaques">Empaques, etiquetas</a> y material POP</strong>.</li>
                         <li><strong>Piezas para redes sociales</strong> y presentaciones.</li>
                         <li><strong>Dirección fotográfica</strong> para tus productos.</li>
                     </ul>
