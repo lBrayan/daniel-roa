@@ -74,6 +74,7 @@ export const SERVICES: Service[] = [
             "Capacitación para administrar la tienda",
         ],
         idealFor: "Emprendimientos y comercios que quieren vender en línea",
+        href: "/tienda-virtual",
     },
     {
         id: "chatbot",

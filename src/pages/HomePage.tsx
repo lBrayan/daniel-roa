@@ -20,7 +20,7 @@ const COPY = {
             kicker: "01 · Diseño",
             title: "Que tu marca se recuerde",
             items: ["Branding e identidad visual", "Sistemas de marca y manual de uso", "Empaques, etiquetas y piezas digitales", "UI / UX para webs y apps"],
-            link: { label: "Ver proyectos de diseño", href: "/proyectos?d=design" },
+            link: { label: "Diseño de logo y branding", href: "/diseno-de-logo-y-branding" },
         },
         tech: {
             kicker: "02 · Tecnología",
@@ -28,7 +28,7 @@ const COPY = {
             items: [
                 { label: "Desarrollo web en Bogotá", href: "/desarrollo-web-bogota" },
                 { label: "Páginas web y landing pages", href: "/crear-pagina-web" },
-                { label: "Tiendas online (Shopify, WooCommerce o a la medida)", href: "/servicios" },
+                { label: "Tiendas virtuales (Shopify, WooCommerce o a la medida)", href: "/tienda-virtual" },
                 { label: "Aplicaciones web y móviles a la medida", href: "/desarrollo-de-aplicaciones" },
                 { label: "Chatbots con IA para WhatsApp", href: "/chatbot-whatsapp-ia" },
                 { label: "Arquitectura en la nube (AWS), APIs e integraciones", href: "/ingeniero-de-software-freelance" },

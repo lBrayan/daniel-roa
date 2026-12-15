@@ -118,6 +118,8 @@ export function SiteLayout({
                         <ul className="mt-3 space-y-2">
                             <li><a href="/desarrollo-web-bogota" className="hover:text-paper">{locale === "es" ? "Desarrollo web en Bogotá" : "Web development in Bogotá"}</a></li>
                             <li><a href="/crear-pagina-web" className="hover:text-paper">{locale === "es" ? "Crear página web" : "Business websites"}</a></li>
+                            <li><a href="/tienda-virtual" className="hover:text-paper">{locale === "es" ? "Tienda virtual" : "Online stores"}</a></li>
+                            <li><a href="/diseno-de-logo-y-branding" className="hover:text-paper">{locale === "es" ? "Diseño de logo y branding" : "Logo design and branding"}</a></li>
                             <li><a href="/desarrollo-de-aplicaciones" className="hover:text-paper">{locale === "es" ? "Desarrollo de aplicaciones" : "App development"}</a></li>
                             <li><a href="/chatbot-whatsapp-ia" className="hover:text-paper">{locale === "es" ? "Chatbot de WhatsApp con IA" : "WhatsApp AI chatbots"}</a></li>
                         </ul>

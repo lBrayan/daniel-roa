@@ -14,8 +14,10 @@ import { Route as ChatbotWhatsappIaRouteImport } from './routes/chatbot-whatsapp
 import { Route as CrearPaginaWebRouteImport } from './routes/crear-pagina-web'
 import { Route as DesarrolloDeAplicacionesRouteImport } from './routes/desarrollo-de-aplicaciones'
 import { Route as DesarrolloWebBogotaRouteImport } from './routes/desarrollo-web-bogota'
+import { Route as DisenoDeLogoYBrandingRouteImport } from './routes/diseno-de-logo-y-branding'
 import { Route as IngenieroDeSoftwareFreelanceRouteImport } from './routes/ingeniero-de-software-freelance'
 import { Route as ServiciosRouteImport } from './routes/servicios'
+import { Route as TiendaVirtualRouteImport } from './routes/tienda-virtual'
 import { Route as EnIndexRouteImport } from './routes/en/index'
 import { Route as EnServicesRouteImport } from './routes/en/services'
 import { Route as EquipoIndexRouteImport } from './routes/equipo/index'
@@ -53,6 +55,11 @@ const DesarrolloWebBogotaRoute = DesarrolloWebBogotaRouteImport.update({
   path: '/desarrollo-web-bogota',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DisenoDeLogoYBrandingRoute = DisenoDeLogoYBrandingRouteImport.update({
+  id: '/diseno-de-logo-y-branding',
+  path: '/diseno-de-logo-y-branding',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IngenieroDeSoftwareFreelanceRoute =
   IngenieroDeSoftwareFreelanceRouteImport.update({
     id: '/ingeniero-de-software-freelance',
@@ -62,6 +69,11 @@ const IngenieroDeSoftwareFreelanceRoute =
 const ServiciosRoute = ServiciosRouteImport.update({
   id: '/servicios',
   path: '/servicios',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TiendaVirtualRoute = TiendaVirtualRouteImport.update({
+  id: '/tienda-virtual',
+  path: '/tienda-virtual',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EnIndexRoute = EnIndexRouteImport.update({
@@ -121,8 +133,10 @@ export interface FileRoutesByFullPath {
   '/crear-pagina-web': typeof CrearPaginaWebRoute
   '/desarrollo-de-aplicaciones': typeof DesarrolloDeAplicacionesRoute
   '/desarrollo-web-bogota': typeof DesarrolloWebBogotaRoute
+  '/diseno-de-logo-y-branding': typeof DisenoDeLogoYBrandingRoute
   '/ingeniero-de-software-freelance': typeof IngenieroDeSoftwareFreelanceRoute
   '/servicios': typeof ServiciosRoute
+  '/tienda-virtual': typeof TiendaVirtualRoute
   '/en/services': typeof EnServicesRoute
   '/equipo/$slug': typeof EquipoSlugRoute
   '/proyectos/$slug': typeof ProyectosSlugRoute
@@ -140,8 +154,10 @@ export interface FileRoutesByTo {
   '/crear-pagina-web': typeof CrearPaginaWebRoute
   '/desarrollo-de-aplicaciones': typeof DesarrolloDeAplicacionesRoute
   '/desarrollo-web-bogota': typeof DesarrolloWebBogotaRoute
+  '/diseno-de-logo-y-branding': typeof DisenoDeLogoYBrandingRoute
   '/ingeniero-de-software-freelance': typeof IngenieroDeSoftwareFreelanceRoute
   '/servicios': typeof ServiciosRoute
+  '/tienda-virtual': typeof TiendaVirtualRoute
   '/en/services': typeof EnServicesRoute
   '/equipo/$slug': typeof EquipoSlugRoute
   '/proyectos/$slug': typeof ProyectosSlugRoute
@@ -160,8 +176,10 @@ export interface FileRoutesById {
   '/crear-pagina-web': typeof CrearPaginaWebRoute
   '/desarrollo-de-aplicaciones': typeof DesarrolloDeAplicacionesRoute
   '/desarrollo-web-bogota': typeof DesarrolloWebBogotaRoute
+  '/diseno-de-logo-y-branding': typeof DisenoDeLogoYBrandingRoute
   '/ingeniero-de-software-freelance': typeof IngenieroDeSoftwareFreelanceRoute
   '/servicios': typeof ServiciosRoute
+  '/tienda-virtual': typeof TiendaVirtualRoute
   '/en/services': typeof EnServicesRoute
   '/equipo/$slug': typeof EquipoSlugRoute
   '/proyectos/$slug': typeof ProyectosSlugRoute
@@ -181,8 +199,10 @@ export interface FileRouteTypes {
     | '/crear-pagina-web'
     | '/desarrollo-de-aplicaciones'
     | '/desarrollo-web-bogota'
+    | '/diseno-de-logo-y-branding'
     | '/ingeniero-de-software-freelance'
     | '/servicios'
+    | '/tienda-virtual'
     | '/en/services'
     | '/equipo/$slug'
     | '/proyectos/$slug'
@@ -200,8 +220,10 @@ export interface FileRouteTypes {
     | '/crear-pagina-web'
     | '/desarrollo-de-aplicaciones'
     | '/desarrollo-web-bogota'
+    | '/diseno-de-logo-y-branding'
     | '/ingeniero-de-software-freelance'
     | '/servicios'
+    | '/tienda-virtual'
     | '/en/services'
     | '/equipo/$slug'
     | '/proyectos/$slug'
@@ -219,8 +241,10 @@ export interface FileRouteTypes {
     | '/crear-pagina-web'
     | '/desarrollo-de-aplicaciones'
     | '/desarrollo-web-bogota'
+    | '/diseno-de-logo-y-branding'
     | '/ingeniero-de-software-freelance'
     | '/servicios'
+    | '/tienda-virtual'
     | '/en/services'
     | '/equipo/$slug'
     | '/proyectos/$slug'
@@ -239,8 +263,10 @@ export interface RootRouteChildren {
   CrearPaginaWebRoute: typeof CrearPaginaWebRoute
   DesarrolloDeAplicacionesRoute: typeof DesarrolloDeAplicacionesRoute
   DesarrolloWebBogotaRoute: typeof DesarrolloWebBogotaRoute
+  DisenoDeLogoYBrandingRoute: typeof DisenoDeLogoYBrandingRoute
   IngenieroDeSoftwareFreelanceRoute: typeof IngenieroDeSoftwareFreelanceRoute
   ServiciosRoute: typeof ServiciosRoute
+  TiendaVirtualRoute: typeof TiendaVirtualRoute
   EnServicesRoute: typeof EnServicesRoute
   EquipoSlugRoute: typeof EquipoSlugRoute
   ProyectosSlugRoute: typeof ProyectosSlugRoute
@@ -290,6 +316,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DesarrolloWebBogotaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/diseno-de-logo-y-branding': {
+      id: '/diseno-de-logo-y-branding'
+      path: '/diseno-de-logo-y-branding'
+      fullPath: '/diseno-de-logo-y-branding'
+      preLoaderRoute: typeof DisenoDeLogoYBrandingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ingeniero-de-software-freelance': {
       id: '/ingeniero-de-software-freelance'
       path: '/ingeniero-de-software-freelance'
@@ -302,6 +335,13 @@ declare module '@tanstack/react-router' {
       path: '/servicios'
       fullPath: '/servicios'
       preLoaderRoute: typeof ServiciosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tienda-virtual': {
+      id: '/tienda-virtual'
+      path: '/tienda-virtual'
+      fullPath: '/tienda-virtual'
+      preLoaderRoute: typeof TiendaVirtualRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/en/': {
@@ -383,8 +423,10 @@ const rootRouteChildren: RootRouteChildren = {
   CrearPaginaWebRoute: CrearPaginaWebRoute,
   DesarrolloDeAplicacionesRoute: DesarrolloDeAplicacionesRoute,
   DesarrolloWebBogotaRoute: DesarrolloWebBogotaRoute,
+  DisenoDeLogoYBrandingRoute: DisenoDeLogoYBrandingRoute,
   IngenieroDeSoftwareFreelanceRoute: IngenieroDeSoftwareFreelanceRoute,
   ServiciosRoute: ServiciosRoute,
+  TiendaVirtualRoute: TiendaVirtualRoute,
   EnServicesRoute: EnServicesRoute,
   EquipoSlugRoute: EquipoSlugRoute,
   ProyectosSlugRoute: ProyectosSlugRoute,
