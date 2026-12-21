@@ -6,9 +6,9 @@ import { BRAND, PATHS } from "@/lib/site";
 export const Route = createFileRoute("/en/")({
     head: () =>
         pageHead({
-            title: `${BRAND} — Branding, web design & custom software studio in Colombia`,
+            title: `${BRAND} | Web design, branding & software in Colombia`,
             description:
-                "Nearshore design and technology studio in Colombia: brand identity, packaging, UX/UI, websites, online stores, custom apps and AI chatbots. Design and development in one team.",
+                "Web design, branding and custom software from Colombia: websites, online stores, apps and AI chatbots, with design and development in one team.",
             path: PATHS.home.en,
             locale: "en",
             alternates: { es: PATHS.home.es, en: PATHS.home.en },

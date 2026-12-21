@@ -8,9 +8,9 @@ const COPY = {
     es: {
         kicker: "Estudio de diseño y tecnología · Bogotá, Colombia · ES / EN",
         h1a: "Marcas que se ven bien.",
-        h1b: "Software",
-        h1c: "que funciona.",
-        lead: "Somos un equipo de diseño y desarrollo. Creamos la identidad de tu marca, diseñamos la experiencia y construimos la página web, la tienda o el sistema que la hace crecer, de la idea a producción.",
+        h1b: "Páginas web y software",
+        h1c: "que funcionan.",
+        lead: "Somos un equipo de diseño y desarrollo. Creamos la identidad de tu marca, diseñamos la experiencia y construimos las páginas web, la tienda o el software que la hace crecer, de la idea a producción.",
         seeWork: "Ver proyectos",
         talk: "Cuéntanos tu idea",
         strip: ["Branding", "Empaques", "UI / UX", "Páginas web", "Tiendas online", "Apps a la medida", "IA y chatbots", "Nube · AWS"],
@@ -51,8 +51,8 @@ const COPY = {
     en: {
         kicker: "Design & technology studio · Bogotá, Colombia · EN / ES",
         h1a: "Brands that look good.",
-        h1b: "Software",
-        h1c: "that works.",
+        h1b: "Websites and software",
+        h1c: "that work.",
         lead: "We are a design and development team. We create your brand identity, design the experience and build the website, store or system that helps it grow, from idea to production.",
         seeWork: "See our work",
         talk: "Tell us your idea",

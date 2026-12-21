@@ -61,6 +61,18 @@ export class PortfolioStack extends cdk.Stack {
 function handler(event) {
   var request = event.request;
   var uri = request.uri;
+  var host = request.headers.host && request.headers.host.value;
+  if (host && host.indexOf("www.") === 0) {
+    var qs = Object.keys(request.querystring).map(function (k) {
+      var v = request.querystring[k];
+      return v.value ? k + "=" + v.value : k;
+    }).join("&");
+    return {
+      statusCode: 301,
+      statusDescription: "Moved Permanently",
+      headers: { location: { value: "https://" + host.slice(4) + uri + (qs ? "?" + qs : "") } },
+    };
+  }
   if (uri.endsWith("/")) {
     request.uri = uri + "index.html";
   } else if (uri.lastIndexOf(".") <= uri.lastIndexOf("/")) {
@@ -134,6 +146,22 @@ function handler(event) {
       authType: lambda.FunctionUrlAuthType.NONE,
     });
 
+    // HSTS y cabeceras de seguridad básicas: el navegador recuerda usar siempre HTTPS.
+    const securityHeaders = new cloudfront.ResponseHeadersPolicy(this, "SecurityHeaders", {
+      securityHeadersBehavior: {
+        strictTransportSecurity: {
+          accessControlMaxAge: cdk.Duration.days(365),
+          includeSubdomains: true,
+          override: true,
+        },
+        contentTypeOptions: { override: true },
+        referrerPolicy: {
+          referrerPolicy: cloudfront.HeadersReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN,
+          override: true,
+        },
+      },
+    });
+
     const distribution = new cloudfront.Distribution(this, "PortfolioCDN", {
       certificate,
       domainNames: [siteDomain, wwwDomain],
@@ -142,6 +170,7 @@ function handler(event) {
         origin: origins.S3BucketOrigin.withOriginAccessControl(siteBucket),
         viewerProtocolPolicy: cloudfront.ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
         cachePolicy: cloudfront.CachePolicy.CACHING_OPTIMIZED,
+        responseHeadersPolicy: securityHeaders,
         functionAssociations: [
           { function: rewriteFn, eventType: cloudfront.FunctionEventType.VIEWER_REQUEST },
         ],
@@ -153,6 +182,7 @@ function handler(event) {
           allowedMethods: cloudfront.AllowedMethods.ALLOW_ALL,
           cachePolicy: cloudfront.CachePolicy.CACHING_DISABLED,
           originRequestPolicy: cloudfront.OriginRequestPolicy.ALL_VIEWER_EXCEPT_HOST_HEADER,
+          responseHeadersPolicy: securityHeaders,
         },
       },
       // Rutas que no existen: se sirve la app (que muestra su página 404)
