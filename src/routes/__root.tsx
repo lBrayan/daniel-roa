@@ -10,6 +10,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { UI, PATHS, localeFromPath } from "@/lib/site";
+import { ANALYTICS_SNIPPET, startClickTracking } from "@/lib/analytics";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -109,6 +110,8 @@ function RootShell({ children }: { children: ReactNode }) {
         <html lang={localeFromPath(pathname) === "en" ? "en" : "es-CO"}>
             <head>
                 <HeadContent />
+                {/* Google Analytics 4 + Microsoft Clarity (solo en brayanroa.com) */}
+                <script dangerouslySetInnerHTML={{ __html: ANALYTICS_SNIPPET }} />
             </head>
             <body>
                 {children}
@@ -120,6 +123,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
     const { queryClient } = Route.useRouteContext();
+    useEffect(() => startClickTracking(), []);
 
     return (
         <QueryClientProvider client={queryClient}>

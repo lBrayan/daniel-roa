@@ -1,3 +1,4 @@
+import { track } from "@/lib/analytics";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { UI, whatsappLink, type Locale } from "@/lib/site";
 import { clearToken, savedToken, verifyHuman } from "@/lib/humanCheck";
@@ -126,7 +127,10 @@ export function AssistantWidget({ locale }: { locale: Locale }) {
         } catch {
             /* sin almacenamiento: no pasa nada */
         }
-        const onOpen = () => setOpen(true);
+        const onOpen = () => {
+            setOpen(true);
+            track("assistant_open", { from: "boton_pagina" });
+        };
         window.addEventListener("open-assistant", onOpen);
         return () => window.removeEventListener("open-assistant", onOpen);
     }, []);
@@ -181,8 +185,10 @@ export function AssistantWidget({ locale }: { locale: Locale }) {
                     setInput(content);
                     return;
                 }
-                const data = (await res.json()) as { reply?: string; done?: boolean };
+                const data = (await res.json()) as { reply?: string; done?: boolean; leadId?: string };
                 const reply = data.reply || c.error;
+                track("assistant_message", { turn: next.filter((m) => m.role === "user").length });
+                if (data.leadId) track("generate_lead", { source: "asistente" });
                 setMessages((m) => [...m, { role: "assistant", content: reply }]);
                 if (data.done) setDone(true);
                 if (voiceModeRef.current) speak(reply, () => !data.done && voiceModeRef.current && startListening(true));
@@ -246,6 +252,7 @@ export function AssistantWidget({ locale }: { locale: Locale }) {
         try {
             const t = await verifyHuman(honeypotRef.current?.value ?? "");
             setToken(t);
+            track("assistant_verified");
             setHuman("idle");
             setTimeout(() => inputRef.current?.focus(), 50);
         } catch {
@@ -271,7 +278,10 @@ export function AssistantWidget({ locale }: { locale: Locale }) {
         <>
             <button
                 type="button"
-                onClick={() => setOpen(true)}
+                onClick={() => {
+                    setOpen(true);
+                    track("assistant_open", { from: "boton_flotante" });
+                }}
                 aria-haspopup="dialog"
                 className={`fixed right-5 bottom-5 z-50 inline-flex min-h-12 items-center gap-2 rounded-full bg-brand px-5 font-semibold text-ink shadow-[0_10px_40px_-10px_rgba(255,106,61,0.7)] transition-all duration-500 hover:-translate-y-0.5 ${
                     open ? "pointer-events-none translate-y-4 opacity-0" : "opacity-100"
